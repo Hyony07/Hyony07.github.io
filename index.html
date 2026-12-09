@@ -118,6 +118,8 @@
       content: ""; position: absolute; left: 25%; right: 25%; top: -1px; height: 1px;
       background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
     }
+    .greet { display: inline-flex; align-items: center; gap: 8px; }
+    .greet svg { width: 15px; height: 15px; flex: none; color: var(--accent-2); }
     .chip {
       font-size: 0.8rem; color: var(--muted); padding: 8px 14px; border-radius: 999px;
       background: rgba(12,12,12,0.72); border: 1px solid var(--line); white-space: nowrap;
@@ -218,21 +220,9 @@
       align-items: center; justify-content: center; text-align: center; padding-bottom: 16px;
       will-change: transform, opacity;
     }
-    .status {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--ok); padding: 7px 13px; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); position: relative; flex: none; }
-    .dot::after {
-      content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok);
-      animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite;
-    }
-    @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 
     .hi {
-      margin: 28px 0 0; color: var(--muted); font-size: 0.8rem; font-weight: 600;
+      margin: 0; color: var(--muted); font-size: 0.8rem; font-weight: 600;
       letter-spacing: 0.4em; text-transform: uppercase; padding-left: .4em;
     }
     .hi::after {
@@ -285,25 +275,8 @@
     .btn svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
     .btn:hover svg { transform: translateX(4px); }
     .btn .lbl { display: inline-block; transition: transform .5s var(--ease); }
+    .btn-cv:hover svg { transform: translateY(2px); }
 
-    /* Ticker bands */
-    .ticker { position: relative; height: 150px; flex: none; z-index: 1; pointer-events: none; margin-top: 12px; }
-    .band {
-      position: absolute; left: -15%; width: 130%; top: 50%; overflow: hidden; white-space: nowrap;
-      padding: 12px 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-    }
-    .band-a {
-      background: linear-gradient(90deg, #b83a64, var(--accent) 40%, #c9446f);
-      color: #fff; transform: translateY(-50%) rotate(-4deg); z-index: 2;
-      box-shadow: 0 10px 40px -10px rgba(212,84,126,0.6);
-    }
-    .band-b { background: #151515; color: #cfcfcf; transform: translateY(-50%) rotate(3.5deg); border-block: 1px solid var(--line); }
-    .shift { will-change: transform; }
-    .track { display: inline-flex; animation: marquee 38s linear infinite; }
-    .band-b .track { animation-direction: reverse; animation-duration: 44s; }
-    .track span { padding: 0 18px; }
-    .track .sep { padding: 0; opacity: .75; font-size: .7em; align-self: center; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
 
     /* ================= Sections ================= */
     section { padding: 96px 0 0; scroll-margin-top: 70px; }
@@ -335,7 +308,7 @@
       background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(212,84,126,0.14), transparent 60%);
       transition: opacity .5s;
     }
-    .card::after, .ring::after {
+    .card::after {
       content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
       background: conic-gradient(from var(--a), transparent 0 62%, var(--ring, var(--accent)) 80%, transparent 96%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -349,7 +322,6 @@
       .card:hover::before { opacity: 1; }
       .card:hover::after { opacity: 1; animation-play-state: running; }
     }
-    .ring::after { opacity: 1; animation-play-state: running; }
 
     /* About bento */
     .bento { display: grid; gap: 14px; }
@@ -377,21 +349,6 @@
     .small { margin: 0; color: var(--muted); font-size: 0.92rem; }
     .pill { display: inline-block; margin-top: 14px; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; color: var(--ok); background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.25); }
 
-    .card-open {
-      overflow: hidden; --ring: var(--ok);
-      background: #070b09; border-color: rgba(52,211,153,0.18);
-    }
-    .card-open .aur {
-      position: absolute; inset: -40%; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(40% 35% at 30% 40%, rgba(52,211,153,0.16), transparent 70%),
-        radial-gradient(35% 30% at 70% 60%, rgba(212,84,126,0.14), transparent 70%);
-      animation: aurora 12s ease-in-out infinite alternate;
-    }
-    @keyframes aurora { to { transform: translate(8%, -6%) rotate(12deg) scale(1.1); } }
-    .card-open .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--ok); }
-    .card-open .big { margin: 14px 0 0; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; }
-    .card-open .big span { color: var(--accent); }
 
     /* Experience timeline */
     .tl { position: relative; }
@@ -543,24 +500,16 @@
     .shot.r { z-index: 2; transform: translate(-50%, -50%) translateX(40%) rotate(6deg); }
     @keyframes skel { to { background-position: -220% 0; } }
 
-    /* Cursor-following spinning badge */
-    .pc-cursor {
-      position: absolute; left: 0; top: 0; z-index: 3; width: 112px; height: 112px; pointer-events: none;
-      transform: translate(var(--cx, 50%), var(--cy, 50%)) translate(-50%, -50%) scale(0); opacity: 0;
-      transition: transform .45s var(--ease), opacity .3s;
+
+    /* Small arrow in the corner: always shown on touch screens, on hover elsewhere */
+    .pc-arrow {
+      position: absolute; top: 12px; right: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff; pointer-events: none;
+      background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: opacity .35s var(--ease), transform .45s var(--ease), background .3s;
     }
-    .pc-cursor .disc { position: absolute; inset: 0; border-radius: 50%; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.12); }
-    .pc-cursor svg.ringtext { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 10s linear infinite; }
-    .pc-cursor text { fill: rgba(255,255,255,0.9); font-size: 10.5px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; }
-    .pc-cursor .core { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; translate: -50% -50%; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--pc) 35%, rgba(0,0,0,0.5)); border: 1px solid rgba(255,255,255,0.18); }
-    .pc-cursor .core svg { width: 18px; height: 18px; color: #fff; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .pc-hint {
-      position: absolute; right: 10px; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.72rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
-      background: rgba(0,0,0,0.6); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .pc-hint svg { width: 12px; height: 12px; }
+    .pc-arrow svg { width: 16px; height: 16px; }
 
     .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 0; padding: 4px 20px 18px; }
     .pc-tags li {
@@ -578,10 +527,10 @@
       .pcard:hover .shot.l { transform: translate(-50%, -54%) translateX(-52%) rotate(-9deg); filter: brightness(.9); }
       .pcard:hover .shot.r { transform: translate(-50%, -54%) translateX(52%) rotate(9deg); filter: brightness(.9); }
       .pcard:hover .shot.f { transform: translate(-50%, -47%) scale(1.06); }
-      .pc-media:hover .pc-cursor { opacity: 1; transform: translate(var(--cx, 50%), var(--cy, 50%)) translate(-50%, -50%) scale(1); }
+      .pc-arrow { opacity: 0; transform: translate(-4px, 4px) scale(.85); }
+      .pc-media:hover .pc-arrow { opacity: 1; transform: none; background: color-mix(in srgb, var(--pc) 55%, rgba(0,0,0,0.5)); }
       .pcard:hover .pc-tags li { border-color: color-mix(in srgb, var(--pc) 22%, var(--line)); }
       .pc-tags li:hover { color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, #0e0e0e); }
-      .pc-hint { display: none; }
     }
 
     /* Case study panel (slides over the card) */
@@ -779,8 +728,6 @@
       :root { --pad: 32px; }
       .bento { grid-template-columns: repeat(2, 1fr); }
       .bento .bio-card { grid-column: span 2; }
-      .ticker { height: 200px; }
-      .band { font-size: 0.92rem; padding: 14px 0; }
       .cta { padding: 100px 40px; }
     }
     @media (min-width: 900px) {
@@ -800,8 +747,7 @@
     }
     @media (min-width: 1000px) {
       .bento { grid-template-columns: 1.6fr 1fr 1fr; }
-      .bento .bio-card { grid-column: auto; grid-row: span 2; }
-      .card-open { grid-column: span 2; }
+      .bento .bio-card { grid-column: auto; }
     }
 
     /* ================= Reduced motion ================= */
@@ -810,7 +756,7 @@
       *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
       .reveal, .skill, .intro, .ch { opacity: 1 !important; transform: none !important; filter: none !important; }
       .h2 .mask span, .h2::after, .cta h2 .w > span, .hi::after { transform: none !important; }
-      .particle, .pc-cursor { display: none; }
+      .particle { display: none; }
       .cs, .cs-link { opacity: 1 !important; transform: none !important; }
       #waves { opacity: 1; }
     }
@@ -836,13 +782,13 @@
           <li aria-hidden="true" class="ind" id="ind"></li>
         </ul>
       </nav>
-      <div class="side end"><span class="chip greet">Hello 👋</span></div>
+      <div class="side end"><span class="chip greet">Hello</span></div>
     </div>
   </header>
 
   <!-- Mobile pill + sheet -->
   <button class="m-pill" id="mPill" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
-    <span class="a greet">Hello 👋</span>
+    <span class="a greet">Hello</span>
     <span class="b" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg>
       Tap to Explore
@@ -879,7 +825,6 @@
 
       <div class="hero-content" id="heroContent">
         <div class="wrap">
-          <span class="status intro" style="transition-delay:.2s"><span class="dot" aria-hidden="true"></span>Open to internships</span>
           <p class="hi intro" style="transition-delay:.35s">Hi, I'm</p>
           <h1 class="name" id="name" aria-label="Haya Alothman"><span class="word">Haya</span><span class="word">Alothman</span></h1>
           <p class="role intro" style="transition-delay:1.05s">Software engineering student <b>·</b> University of Jeddah</p>
@@ -891,11 +836,6 @@
             <a class="btn magnetic" href="#contact"><span class="lbl">Get in touch</span></a>
           </div>
         </div>
-      </div>
-
-      <div class="ticker intro" style="transition-delay:.6s" aria-hidden="true">
-        <div class="band band-b"><div class="shift" data-dir="-1"><div class="track" data-words="Software Engineering|System Design|UML|Frontend|Requirements Analysis|Team Lead"></div></div></div>
-        <div class="band band-a"><div class="shift" data-dir="1"><div class="track" data-words="Software Engineering|System Design|UML|Frontend|Requirements Analysis|Team Lead"></div></div></div>
       </div>
     </section>
 
@@ -930,11 +870,6 @@
             <p class="small">Requirements, UML and system design, then building for web and mobile.</p>
           </article>
 
-          <article class="card card-open ring reveal">
-            <div class="aur" aria-hidden="true"></div>
-            <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Status</span>
-            <p class="big">Open to <span>internships</span>.<br>Let's build something real.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -1039,12 +974,7 @@
                   <span class="shot r" data-i="2"><span class="skel"></span><img src="impact-dashboard-sm.jpg" alt="Baqaya impact dashboard showing coffee grounds recycled, exchanges and CO₂ saved" loading="lazy" decoding="async" width="960" height="536"></span>
                   <span class="shot f" data-i="0"><span class="skel"></span><img src="browse-offers-sm.jpg" alt="Baqaya browse offers screen, where beneficiaries filter café offers by district, condition and quantity" loading="lazy" decoding="async" width="960" height="536"></span>
                 </span>
-                <span class="pc-cursor" aria-hidden="true">
-                  <span class="disc"></span>
-                  <svg class="ringtext" viewBox="0 0 112 112"><defs><path id="ringPath1" d="M56 56m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#ringPath1">View screens • View screens •</textPath></text></svg>
-                  <span class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                </span>
-                <span class="pc-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Tap to open</span>
+                <span class="pc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
               </button>
 
               <ul class="pc-tags" aria-label="Tags">
@@ -1120,10 +1050,10 @@
             <span class="w" aria-hidden="true"><span class="acc" style="transition-delay:.16s">something</span></span>
             <span class="w" aria-hidden="true"><span class="acc" style="transition-delay:.24s">real.</span></span>
           </h2>
-          <p>I'm open to internships. If you have a problem worth solving, I'd love to hear about it.</p>
+          <p>If you have a problem worth solving, I'd love to hear about it.</p>
           <div class="actions">
-            <a class="btn btn-primary magnetic" href="mailto:hayaaziz1423@gmail.com"><span class="lbl">Get in touch</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <a class="btn btn-primary btn-cv magnetic" href="Haya-Alothman-CV.pdf" target="_blank" rel="noopener"><span class="lbl">Download CV</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             </a>
           </div>
           <a class="email" href="mailto:hayaaziz1423@gmail.com">hayaaziz1423@gmail.com</a>
@@ -1190,15 +1120,13 @@
     /* ---------- Greeting + year ---------- */
     $('#year').textContent = new Date().getFullYear();
     var hr = new Date().getHours();
-    var greet = hr < 5 ? 'Good evening 🌙' : hr < 12 ? 'Good morning ☀️' : hr < 18 ? 'Good afternoon 🌤️' : 'Good evening 🌙';
-    $$('.greet').forEach(function (g) { g.textContent = greet; });
+    var evening = hr < 5 || hr >= 18;
+    var greetText = evening ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
+    var moon = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    var greetIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (evening ? moon : sun) + '</svg>';
+    $$('.greet').forEach(function (g) { g.innerHTML = greetIcon; g.appendChild(document.createTextNode(greetText)); });
 
-    /* ---------- Build marquee tracks (content doubled for a seamless loop) ---------- */
-    $$('.track[data-words]').forEach(function (t) {
-      var words = t.dataset.words.split('|'), one = '';
-      for (var r = 0; r < 3; r++) words.forEach(function (w) { one += '<span>' + w + '</span><span class="sep">◆</span>'; });
-      t.innerHTML = one + one;
-    });
 
     /* ---------- Hero name: split into letters with a white→pink ramp ---------- */
     var nameEl = $('#name'), idx = 0, total = nameEl.textContent.replace(/\s/g, '').length;
@@ -1440,13 +1368,6 @@
           if (!media.querySelector('.shot:not([hidden])')) { media.hidden = true; updateFp(); }
         });
       });
-      if (finePointer && !reduce) {
-        media.addEventListener('pointermove', function (e) {
-          var r = media.getBoundingClientRect();
-          media.style.setProperty('--cx', (e.clientX - r.left) + 'px');
-          media.style.setProperty('--cy', (e.clientY - r.top) + 'px');
-        });
-      }
       // Clicking a screen opens the viewer on that screen (front one by default)
       media.addEventListener('click', function (e) {
         var shot = e.target.closest('.shot');
@@ -1561,7 +1482,7 @@
     });
 
     /* ---------- One rAF-throttled scroll handler ---------- */
-    var heroContent = $('#heroContent'), shifts = $$('.shift'), progress = $('#progress');
+    var heroContent = $('#heroContent'), progress = $('#progress');
     var tl = $('#tl'), tlFill = $('#tlFill'), tlItems = $$('.tl-item');
     var ticking = false;
     function onScroll() {
@@ -1594,14 +1515,13 @@
       }
 
       if (reduce) return;
-      // Hero exit: fade, lift and blur the content; bands drift sideways
+      // Hero exit: fade, lift and blur the content
       var hp = clamp(y / (vh * 0.75), 0, 1);
       if (hp < 1 || heroContent.style.opacity !== '0') {
         heroContent.style.opacity = 1 - hp;
         heroContent.style.transform = 'translateY(' + (-hp * 60) + 'px) scale(' + (1 - hp * 0.06) + ')';
         heroContent.style.filter = hp > 0.01 ? 'blur(' + (hp * 6).toFixed(2) + 'px)' : '';
       }
-      if (y < vh * 1.2) shifts.forEach(function (s) { s.style.transform = 'translateX(' + (y * 0.25 * s.dataset.dir) + 'px)'; });
     }
     function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
     window.addEventListener('scroll', requestTick, { passive: true });
